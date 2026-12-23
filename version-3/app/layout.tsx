@@ -1,40 +1,21 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import "../styles/globals.css";
-import { Metadata } from "next";
+
+const title = "Build & Run — Your next website starts here";
+const description = "Bring your business online. Explore Build & Run’s website development, design and hosting platform.";
 
 export const metadata: Metadata = {
-  title: "Build and Run 🎈",
-  openGraph: {
-    title: "Build and Run 🎈",
-    description:
-      "BRSTORE - Build your business website",
-    images: [
-      {
-        url: "https://www.brstore.us/img/favicon/favicon.ico",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "BRSTORE - Build your business website",
-    description:
-      "BRSTORE - Build your business website",
-    images: ["https://www.brstore.us/img/favicon/favicon.ico"],
-    creator: "@brstoreus",
-  },
-  metadataBase: new URL("https://brstore.us"),
-  themeColor: "#FFF",
+  metadataBase: new URL("https://buildandrun.net"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/", siteName: "Build & Run" },
+  twitter: { card: "summary_large_image", title, description },
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body className="scroll-smooth antialiased [font-feature-settings:'ss01']">
-        {children}
-      </body>
-    </html>
-  );
+export const viewport: Viewport = { themeColor: "#0b1120", width: "device-width", initialScale: 1 };
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
 }
